@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Estilos customizados adicionais */
+@layer components {
+  .btn-primary {
+    @apply bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200;
+  }
+  
+  .btn-secondary {
+    @apply bg-transparent border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200;
+  }
+  
+  .card-shadow {
+    @apply shadow-lg hover:shadow-xl transition-shadow duration-300;
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent;
+  }
+  
+  /* Estilos para o header */
+  .custom-logo-wrapper img {
+    @apply h-12 w-auto;
+  }
+  
+  .site-header {
+    @apply transition-all duration-300;
+  }
+  
+  .site-header.scrolled {
+    @apply shadow-xl;
+  }
+  
+  /* Animações para dropdown menu */
+  .menu-item:hover .sub-menu {
+    @apply opacity-100 visible translate-y-0;
+  }
+  
+  /* Estilos para breadcrumbs */
+  .breadcrumbs a {
+    @apply hover:text-blue-600 transition-colors;
+  }
+  
+  .prose {
+    @apply max-w-none;
+  }
+  
+  .prose h1 {
+    @apply text-3xl font-bold text-gray-800 mb-6;
+  }
+  
+  .prose h2 {
+    @apply text-2xl font-bold text-gray-800 mb-4 mt-8;
+  }
+  
+  .prose h3 {
+    @apply text-xl font-bold text-gray-800 mb-3 mt-6;
+  }
+  
+  .prose p {
+    @apply text-gray-600 leading-relaxed mb-4;
+  }
+  
+  .prose a {
+    @apply text-blue-600 hover:text-blue-800 transition-colors;
+  }
+  
+  .prose ul {
+    @apply list-disc list-inside mb-4 text-gray-600;
+  }
+  
+  .prose ol {
+    @apply list-decimal list-inside mb-4 text-gray-600;
+  }
+  
+  .prose li {
+    @apply mb-2;
+  }
+  
+  .prose blockquote {
+    @apply border-l-4 border-blue-600 pl-4 italic text-gray-700 my-6;
+  }
+  
+  .prose img {
+    @apply rounded-lg shadow-md my-6;
+  }
+  
+  .prose table {
+    @apply w-full border-collapse border border-gray-300 my-6;
+  }
+  
+  .prose th {
+    @apply bg-gray-100 border border-gray-300 px-4 py-2 font-semibold text-left;
+  }
+  
+  .prose td {
+    @apply border border-gray-300 px-4 py-2;
+  }
+}
+
+/* Animações customizadas */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    transform: translateY(20px); 
+    opacity: 0; 
+  }
+  to { 
+    transform: translateY(0); 
+    opacity: 1; 
+  }
+}
+
+@keyframes bounceGentle {
+  0%, 100% { transform: translateY(-5px); }
+  50% { transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out;
+}
+
+.animate-bounce-gentle {
+  animation: bounceGentle 2s infinite;
+}
+
+/* Estilos para WordPress */
+.wp-block-image {
+  @apply mb-6;
+}
+
+.wp-block-quote {
+  @apply border-l-4 border-blue-600 pl-4 italic text-gray-700 my-6;
+}
+
+.wp-block-button__link {
+  @apply bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 no-underline;
+}
+
+/* Responsividade para elementos específicos */
+@media (max-width: 768px) {
+  .hero h1 {
+    @apply text-3xl;
+  }
+  
+  .container {
+    @apply px-4;
+  }
+}
+
+/* Estilos para formulários */
+.form-input {
+  @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors;
+}
+
+.form-textarea {
+  @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize;
+}
+
+.form-select {
+  @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors bg-white;
+}
+
+/* Estilos para comentários */
+.comment-form input,
+.comment-form textarea {
+  @apply form-input;
+}
+
+.comment-form textarea {
+  @apply form-textarea;
+}
+
+/* Estilos para paginação */
+.page-numbers {
+  @apply px-4 py-2 rounded-lg border border-gray-300 hover:bg-blue-50 hover:border-blue-300 transition-colors text-gray-700 no-underline;
+}
+
+.page-numbers.current {
+  @apply bg-blue-600 text-white border-blue-600;
+}
+
+/* Estilos para widgets */
+.widget ul {
+  @apply list-none;
+}
+
+.widget li {
+  @apply mb-2;
+}
+
+.widget a {
+  @apply text-gray-600 hover:text-blue-600 transition-colors no-underline;
+}
+
+/* Estilos para menu */
+.menu-item a {
+  @apply no-underline;
+}
+
+/* Utilitários adicionais */
+.text-shadow {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.bg-overlay {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.9) 0%, rgba(29, 78, 216, 0.9) 100%);
+}
+
+/* Estilos para acessibilidade */
+.sr-only {
+  @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
+}
+
+/* Focus states melhorados */
+a:focus,
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  @apply outline-none ring-2 ring-blue-500 ring-offset-2;
+}
+
+/* Estilos para impressão */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    @apply text-black bg-white;
+  }
+  
+  a {
+    @apply text-black no-underline;
+  }
+}

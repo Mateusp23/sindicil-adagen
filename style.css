@@ -1,0 +1,26 @@
+/*
+Theme Name: Adagen Sindicato
+Description: Tema customizado para o Sindicato Adagen com Tailwind CSS
+Version: 1.0
+Author: Seu Nome
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  nav a:focus {
+    @apply outline-none shadow-none;
+  }
+
+  nav a:focus-visible {
+    @apply outline-2 outline-[#da2213] outline-offset-2;
+  }
+}
+
+a:focus, a:active,
+a *:focus, a *:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
